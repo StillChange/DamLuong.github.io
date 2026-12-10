@@ -31,7 +31,43 @@
     window.matchMedia("(min-width: 961px)").addEventListener("change", closeMenu);
   }
 
-  // 3. Accurate subnav scrollspy + hide floating dock at footer
+  // 3. Interactive Map Pins (A, B, C, D) synced with 4 Zone Cards
+  const pins = Array.from(document.querySelectorAll("[data-pin]"));
+  const zoneCards = Array.from(document.querySelectorAll("[data-zone-card]"));
+  if (pins.length && zoneCards.length) {
+    const selectZone = (code, shouldScroll = false) => {
+      pins.forEach((p) => p.classList.toggle("is-active", p.dataset.pin === code));
+      zoneCards.forEach((c) => {
+        const hit = c.dataset.zoneCard === code;
+        c.classList.toggle("is-selected", hit);
+        if (hit && shouldScroll && window.innerWidth <= 1024) {
+          c.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    };
+    pins.forEach((pin) => {
+      pin.addEventListener("click", () => selectZone(pin.dataset.pin, true));
+      pin.addEventListener("mouseenter", () => selectZone(pin.dataset.pin, false));
+    });
+    zoneCards.forEach((card) => {
+      card.addEventListener("mouseenter", () => selectZone(card.dataset.zoneCard, false));
+    });
+  }
+
+  // 4. Interactive 10-point Buyer Checklist counter
+  const chkList = document.querySelector("#chk-list");
+  const chkCount = document.querySelector("#chk-count");
+  if (chkList && chkCount) {
+    const syncChk = () => {
+      const boxes = chkList.querySelectorAll('input[type="checkbox"]');
+      const checked = Array.from(boxes).filter((b) => b.checked).length;
+      chkCount.textContent = `(${checked}/${boxes.length})`;
+    };
+    chkList.addEventListener("change", syncChk);
+    syncChk();
+  }
+
+  // 5. Accurate subnav scrollspy + hide floating dock at footer
   const subLinks = Array.from(document.querySelectorAll(".muc-luc a[data-sec]"));
   const sections = subLinks
     .map((a) => ({ id: a.dataset.sec, el: document.getElementById(a.dataset.sec) }))
@@ -52,7 +88,6 @@
         if (s.el.getBoundingClientRect().top <= line) active = s.id;
       }
       subLinks.forEach((a) => {
-        if (a.classList.contains("ml-cta")) return;
         a.classList.toggle("dang", a.dataset.sec === active);
       });
     };
@@ -75,17 +110,17 @@
     ).observe(footer);
   }
 
-  // 4. Native image zoom lightbox
+  // 6. Native image zoom lightbox
   const dlg = document.querySelector("#img-dlg");
   if (dlg && typeof dlg.showModal === "function") {
     const dlgImg = dlg.querySelector("img");
     const dlgCap = dlg.querySelector("#dlg-cap");
-    document.querySelectorAll("[data-zoom]").forEach((a) => {
-      a.addEventListener("click", (e) => {
+    document.querySelectorAll("[data-zoom]").forEach((trigger) => {
+      trigger.addEventListener("click", (e) => {
         e.preventDefault();
-        dlgImg.src = a.dataset.zoom;
-        dlgImg.alt = a.dataset.cap || "";
-        dlgCap.textContent = a.dataset.cap || "";
+        dlgImg.src = trigger.dataset.zoom;
+        dlgImg.alt = trigger.dataset.cap || "";
+        dlgCap.textContent = trigger.dataset.cap || "";
         dlg.showModal();
       });
     });
@@ -98,7 +133,7 @@
     });
   }
 
-  // 5. Clean 4-field consultation form -> 1-click copy + direct Zalo open
+  // 7. Clean 4-field consultation form -> 1-click copy + synchronous Zalo open
   const form = document.querySelector("#ol-form");
   const formCard = document.querySelector("#qx-form-card");
   const nameEl = document.querySelector("#f-name");
@@ -115,7 +150,6 @@
     return Promise.resolve(false);
   };
 
-  // Prefill zone from 4-zone cards or other project cards
   document.querySelectorAll("[data-zone]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
       if (zoneEl) {
@@ -167,10 +201,9 @@
         `Tôi là ${nameEl.value.trim()} (${phoneEl.value.trim()}).`,
         `Nhu cầu: ${intent}.`,
         `Quan tâm: ${zone}.`,
-        "Nhờ chị gửi thông tin đối chiếu mới nhất về dự án giúp tôi."
+        "Nhờ chị gửi bộ thông tin đối chiếu mới nhất về dự án giúp tôi."
       ].join("\n");
 
-      // Synchronously open Zalo inside submit gesture so browsers never block it
       window.open(ZALO_URL, "_blank", "noopener,noreferrer");
 
       copyQuietly(message).then((copied) => {
