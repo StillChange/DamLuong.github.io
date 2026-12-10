@@ -11,10 +11,21 @@
   <meta property="og:url" content="https://damluong.com/">
   <meta property="og:title" content="Vinhomes Olympic: Khu đô thị thể thao Quốc tế Hà Nội · Đàm Lương">
   <meta property="og:description" content="Bản đồ tương tác 4 phân khu A B C D, tiến độ thực tế, pháp lý đối chiếu nguồn chính thống và tư vấn 1 chạm qua Zalo cùng Đàm Lương.">
+  <meta property="og:site_name" content="Đàm Lương · Tư vấn bất động sản Vinhomes">
   <meta property="og:image" content="https://damluong.com/assets/img/olympic/khu-lien-hop-the-thao.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="533">
   <meta property="og:image:alt" content="Phối cảnh Khu liên hợp thể thao và sân vận động trung tâm Khu đô thị thể thao Olympic">
   <meta property="og:locale" content="vi_VN">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vinhomes Olympic: Khu đô thị thể thao Quốc tế Hà Nội · Đàm Lương">
+  <meta name="twitter:description" content="Bản đồ tương tác 4 phân khu A B C D, tiến độ thực tế, pháp lý đối chiếu nguồn chính thống và tư vấn 1 chạm qua Zalo cùng Đàm Lương.">
+  <meta name="twitter:image" content="https://damluong.com/assets/img/olympic/khu-lien-hop-the-thao.jpg">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32x32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap">
@@ -44,18 +55,6 @@
     <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
     <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="ic-logo" viewBox="0 0 40 40">
-      <rect width="40" height="40" rx="10" fill="url(#lg-brand)"/>
-      <path d="M10 23.5 20 13l10 10.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <path d="M14.5 22v7.5h11V22" stroke="#2DBDB6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <circle cx="20" cy="24.5" r="2" fill="#F5A623"/>
-      <defs>
-        <linearGradient id="lg-brand" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#0E2A31"/>
-          <stop offset="1" stop-color="#175B58"/>
-        </linearGradient>
-      </defs>
-    </symbol>
   </svg>
 
   <a class="skip-link" href="#noi-dung">Bỏ qua, vào thẳng nội dung</a>
@@ -78,7 +77,7 @@
   <header class="nav" id="site-nav">
     <div class="wrap nav-in">
       <a class="mark" href="#top" aria-label="Đàm Lương — Trang chủ">
-        <svg class="mark-svg" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><use href="#ic-logo"/></svg>
+        <img class="mark-svg" src="assets/img/favicon.svg?v=2" width="40" height="40" alt="" aria-hidden="true">
         <span class="mark-t">
           <b>Đàm Lương</b>
           <span>Tư vấn bất động sản Vinhomes</span>
@@ -195,10 +194,10 @@
                 <img src="assets/img/olympic/ban-do-4-phan-khu.jpg" width="800" height="900" loading="lazy" alt="Bản đồ tổng thể 4 phân khu A, B, C, D khu đô thị thể thao Olympic kèm Vành đai 4, Quốc lộ 21C, Quốc lộ 1A, cao tốc Pháp Vân – Cầu Giẽ">
               </a>
               <!-- Interactive clickable pins mapped to the exact A, B, C, D zones -->
-              <button class="qk-ghim" type="button" style="left:41%;top:27%" data-pin="A" aria-label="Xem Phân khu A">A</button>
-              <button class="qk-ghim is-active" type="button" style="left:50%;top:57%" data-pin="B" aria-label="Xem Phân khu B">B</button>
-              <button class="qk-ghim" type="button" style="left:79%;top:51%" data-pin="C" aria-label="Xem Phân khu C">C</button>
-              <button class="qk-ghim" type="button" style="left:25%;top:68%" data-pin="D" aria-label="Xem Phân khu D">D</button>
+              <button class="qk-ghim" type="button" style="left:41%;top:27%" data-pin="A" aria-label="Xem Phân khu A" aria-pressed="false">A</button>
+              <button class="qk-ghim is-active" type="button" style="left:50%;top:57%" data-pin="B" aria-label="Xem Phân khu B" aria-pressed="true">B</button>
+              <button class="qk-ghim" type="button" style="left:79%;top:51%" data-pin="C" aria-label="Xem Phân khu C" aria-pressed="false">C</button>
+              <button class="qk-ghim" type="button" style="left:25%;top:68%" data-pin="D" aria-label="Xem Phân khu D" aria-pressed="false">D</button>
             </div>
             <figcaption>Bản đồ hồ sơ lấy ý kiến QH 1/500 khu C (Sở QH-KT Hà Nội, 2/2026). Chạm vào ghim A–D để đối chiếu nhanh, hoặc bấm vào bản đồ để phóng to.</figcaption>
           </figure>
@@ -581,7 +580,7 @@
           </div>
 
           <!-- Page 3 (Center glossy cover): Đàm Lương Olympic Dossier -->
-          <a class="qx-trang qx-p3" href="#f-name">
+          <a class="qx-trang qx-p3" href="#qx-form-card" data-flash-form>
             <div class="cover-top">
               <span class="cover-pill">Tài liệu tham khảo · Miễn phí</span>
               <strong class="cover-title">Bộ thông tin<br><span>Vinhomes Olympic</span></strong>
@@ -789,7 +788,7 @@
       <div class="foot-grid">
         <div>
           <a class="mark mark-dark" href="#top">
-            <svg class="mark-svg" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><use href="#ic-logo"/></svg>
+            <img class="mark-svg" src="assets/img/favicon.svg?v=2" width="40" height="40" alt="" aria-hidden="true">
             <span class="mark-t">
               <b>Đàm Lương</b>
               <span>Tư vấn bất động sản Vinhomes</span>

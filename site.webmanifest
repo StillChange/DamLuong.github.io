@@ -1,0 +1,21 @@
+{
+  "name": "Đàm Lương · Tư vấn Vinhomes Olympic Hà Nội",
+  "short_name": "Đàm Lương",
+  "description": "Thông tin quy hoạch 4 phân khu Vinhomes Olympic, tiến độ đối chiếu nguồn chính thống và tư vấn bất động sản Vinhomes & Masterise tại Hà Nội.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0E2A31",
+  "theme_color": "#0E2A31",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

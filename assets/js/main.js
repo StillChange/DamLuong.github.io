@@ -22,6 +22,11 @@
     menu.addEventListener("click", (e) => {
       if (e.target.closest("a")) closeMenu();
     });
+    document.addEventListener("click", (e) => {
+      if (menu.classList.contains("open") && !menu.contains(e.target) && !burger.contains(e.target)) {
+        closeMenu();
+      }
+    });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && menu.classList.contains("open")) {
         closeMenu();
@@ -36,7 +41,11 @@
   const zoneCards = Array.from(document.querySelectorAll("[data-zone-card]"));
   if (pins.length && zoneCards.length) {
     const selectZone = (code, shouldScroll = false) => {
-      pins.forEach((p) => p.classList.toggle("is-active", p.dataset.pin === code));
+      pins.forEach((p) => {
+        const hit = p.dataset.pin === code;
+        p.classList.toggle("is-active", hit);
+        p.setAttribute("aria-pressed", String(hit));
+      });
       zoneCards.forEach((c) => {
         const hit = c.dataset.zoneCard === code;
         c.classList.toggle("is-selected", hit);
@@ -67,11 +76,18 @@
     syncChk();
   }
 
-  // 5. Accurate subnav scrollspy + hide floating dock at footer
+  // 5. Accurate primary nav & subnav scrollspy + hide floating dock at footer
   const subLinks = Array.from(document.querySelectorAll(".muc-luc a[data-sec]"));
   const sections = subLinks
     .map((a) => ({ id: a.dataset.sec, el: document.getElementById(a.dataset.sec) }))
     .filter((s) => s.el);
+  const topNavItems = Array.from(document.querySelectorAll("#main-menu li"))
+    .map((li) => {
+      const a = li.querySelector('a[href^="#"]');
+      const id = a ? a.getAttribute("href").slice(1) : "";
+      return { li, id, el: id ? document.getElementById(id) : null };
+    })
+    .filter((item) => item.el);
   const afterOlympic = document.getElementById("du-an-khac");
 
   if (sections.length) {
@@ -79,6 +95,19 @@
     const syncNav = () => {
       raf = false;
       const line = 160;
+
+      // Sync primary top nav item
+      if (topNavItems.length) {
+        let activeTop = topNavItems[0].id;
+        for (const item of topNavItems) {
+          if (item.el.getBoundingClientRect().top <= line) activeTop = item.id;
+        }
+        topNavItems.forEach((item) => {
+          item.li.classList.toggle("current-menu-item", item.id === activeTop);
+        });
+      }
+
+      // Sync Olympic subnav pills
       if (afterOlympic && afterOlympic.getBoundingClientRect().top <= line) {
         subLinks.forEach((a) => a.classList.remove("dang"));
         return;
@@ -147,7 +176,28 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
     }
-    return Promise.resolve(false);
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return Promise.resolve(ok);
+    } catch {
+      return Promise.resolve(false);
+    }
+  };
+
+  const flashFormCard = () => {
+    if (!formCard) return;
+    formCard.classList.remove("is-flash");
+    void formCard.offsetWidth;
+    formCard.classList.add("is-flash");
+    setTimeout(() => formCard.classList.remove("is-flash"), 1500);
   };
 
   document.querySelectorAll("[data-zone]").forEach((trigger) => {
@@ -157,12 +207,14 @@
         const match = Array.from(zoneEl.options).find((o) => o.value === val);
         if (match) zoneEl.value = val;
       }
-      if (formCard) {
-        formCard.classList.remove("is-flash");
-        void formCard.offsetWidth;
-        formCard.classList.add("is-flash");
-        setTimeout(() => formCard.classList.remove("is-flash"), 1500);
-      }
+      flashFormCard();
+    });
+  });
+
+  document.querySelectorAll("[data-flash-form]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      flashFormCard();
+      setTimeout(() => nameEl?.focus({ preventScroll: true }), 350);
     });
   });
 

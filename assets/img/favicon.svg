@@ -1,1 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#25372f"/><text x="10" y="45" font-family="Georgia,serif" font-size="39" fill="#f6f4ef">Đ</text><circle cx="49" cy="45" r="4" fill="#dfc498"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091E24"/>
+      <stop offset="52%" stop-color="#0E2A31"/>
+      <stop offset="100%" stop-color="#165754"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="76%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#2DBDB6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#2DBDB6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#62E8E0" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#2DBDB6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F5A623" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="14" y1="14" x2="50" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E6F4F3"/>
+    </linearGradient>
+    <linearGradient id="tealL" x1="19" y1="25" x2="26" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5AE8DF"/>
+      <stop offset="100%" stop-color="#1F9690"/>
+    </linearGradient>
+    <linearGradient id="tealR" x1="45" y1="25" x2="38" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3BD0C8"/>
+      <stop offset="100%" stop-color="#167B76"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="14" y1="44" x2="50" y2="51" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE08A"/>
+      <stop offset="50%" stop-color="#F5A623"/>
+      <stop offset="100%" stop-color="#DF820B"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="28" y1="23" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE7A3"/>
+      <stop offset="100%" stop-color="#F5A623"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Navy Luxury Squircle -->
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15" fill="url(#glow)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.25" stroke="url(#rim)" stroke-width="1.2"/>
+
+  <!-- Precision Architectural Beveled Roofline (crisp luxury pavilion peak) -->
+  <path d="M32 11.8L52.2 31.6L48.6 35.1L32 18.8L15.4 35.1L11.8 31.6L32 11.8Z" fill="url(#roof)"/>
+
+  <!-- Twin Architectural Tower Wings -->
+  <path d="M19.2 34.4L25.4 28.3V43.4H19.2V34.4Z" fill="url(#tealL)"/>
+  <path d="M44.8 34.4L38.6 28.3V43.4H44.8V34.4Z" fill="url(#tealR)"/>
+
+  <!-- Center Architectural Tower Core & Window Light -->
+  <path d="M28.4 32.8L32 29.2L35.6 32.8V43.4H28.4V32.8Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="30.8" y="34.8" width="2.4" height="5.2" rx="1" fill="#0E2A31"/>
+
+  <!-- Gold Architectural Crest Diamond -->
+  <path d="M32 21.6L35.4 25L32 28.4L28.6 25L32 21.6Z" fill="url(#gem)"/>
+
+  <!-- Tapered Golden Stadium / Horizon Sweep (clean breathing space below base) -->
+  <path d="M13.5 50.6C24.8 45.6 39.2 45.6 50.5 50.6C40.4 48.2 23.6 48.2 13.5 50.6Z" fill="url(#gold)"/>
+</svg>
