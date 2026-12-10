@@ -2,346 +2,182 @@
 
 (() => {
   const ZALO_URL = "https://zalo.me/84332610703";
-  document.documentElement.classList.add("js");
 
-  // 1. Dynamic footer year
-  const yearEl = document.querySelector("[data-year]");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  // 1. Dynamic copyright year
+  const yr = document.querySelector("[data-year]");
+  if (yr) yr.textContent = String(new Date().getFullYear());
 
-  // 2. Mobile navigation menu
-  const menuBtn = document.querySelector(".menu-toggle");
-  const mainNav = document.querySelector("#main-nav");
-  if (menuBtn && mainNav) {
+  // 2. Mobile hamburger menu
+  const burger = document.querySelector(".burger");
+  const menu = document.querySelector("#main-menu");
+  if (burger && menu) {
     const closeMenu = () => {
-      menuBtn.setAttribute("aria-expanded", "false");
-      mainNav.classList.remove("is-open");
+      menu.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
     };
-
-    menuBtn.addEventListener("click", () => {
-      const next = menuBtn.getAttribute("aria-expanded") !== "true";
-      menuBtn.setAttribute("aria-expanded", String(next));
-      mainNav.classList.toggle("is-open", next);
+    burger.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
+      burger.setAttribute("aria-expanded", String(open));
     });
-
-    mainNav.addEventListener("click", (event) => {
-      if (event.target.closest("a")) closeMenu();
+    menu.addEventListener("click", (e) => {
+      if (e.target.closest("a")) closeMenu();
     });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") {
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.classList.contains("open")) {
         closeMenu();
-        menuBtn.focus();
+        burger.focus();
       }
     });
-
-    window.matchMedia("(min-width: 921px)").addEventListener("change", closeMenu);
+    window.matchMedia("(min-width: 961px)").addEventListener("change", closeMenu);
   }
 
-  // 3. Accessible image lightbox dialog
-  const dialog = document.querySelector(".image-dialog");
-  if (dialog && typeof dialog.showModal === "function") {
-    const dialogImg = dialog.querySelector("img");
-    const dialogCaption = dialog.querySelector("#image-caption");
-    const closeBtn = dialog.querySelector(".dialog-close");
+  // 3. Accurate subnav scrollspy + hide floating dock at footer
+  const subLinks = Array.from(document.querySelectorAll(".muc-luc a[data-sec]"));
+  const sections = subLinks
+    .map((a) => ({ id: a.dataset.sec, el: document.getElementById(a.dataset.sec) }))
+    .filter((s) => s.el);
+  const afterOlympic = document.getElementById("du-an-khac");
 
-    document.querySelectorAll("[data-image]").forEach((trigger) => {
-      trigger.setAttribute("aria-haspopup", "dialog");
-      trigger.addEventListener("click", (event) => {
-        event.preventDefault();
-        dialogImg.src = trigger.dataset.image;
-        dialogImg.alt = trigger.dataset.caption || "";
-        dialogCaption.textContent = trigger.dataset.caption || "";
-        dialog.showModal();
-      });
-    });
-
-    if (closeBtn) closeBtn.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (event) => {
-      const rect = dialog.getBoundingClientRect();
-      const outside =
-        event.clientX < rect.left ||
-        event.clientX > rect.right ||
-        event.clientY < rect.top ||
-        event.clientY > rect.bottom;
-      if (event.target === dialog && outside) dialog.close();
-    });
-  }
-
-  // 4. Interactive 4-Zone filter tabs (A / B / C / D)
-  const zoneTabs = Array.from(document.querySelectorAll("[data-zone-filter]"));
-  const zoneCards = Array.from(document.querySelectorAll("#zone-cards .zone-card"));
-  if (zoneTabs.length && zoneCards.length) {
-    const applyFilter = (zone) => {
-      zoneTabs.forEach((tab) => {
-        const active = tab.dataset.zoneFilter === zone;
-        tab.classList.toggle("is-active", active);
-        tab.setAttribute("aria-selected", String(active));
-      });
-      zoneCards.forEach((card) => {
-        const show = zone === "all" || card.dataset.zone === zone;
-        card.hidden = !show;
-        card.classList.toggle("is-single", zone !== "all" && show);
-      });
-    };
-
-    zoneTabs.forEach((tab) => {
-      tab.addEventListener("click", () => applyFilter(tab.dataset.zoneFilter));
-    });
-  }
-
-  // 5. Subnav active section highlight (accurate scrollspy) + hide desktop dock near footer
-  const subnavPills = Array.from(document.querySelectorAll(".subnav-pill[data-section]"));
-  const trackedSections = subnavPills
-    .map((pill) => ({ id: pill.dataset.section, el: document.getElementById(pill.dataset.section) }))
-    .filter((item) => item.el);
-  const postOlympicSection = document.getElementById("ve-dam-luong");
-
-  if (trackedSections.length) {
-    let ticking = false;
-    const syncActiveSubnav = () => {
-      ticking = false;
-      const anchorLine = 175;
-      if (postOlympicSection && postOlympicSection.getBoundingClientRect().top <= anchorLine) {
-        subnavPills.forEach((pill) => pill.classList.remove("is-active"));
+  if (sections.length) {
+    let raf = false;
+    const syncNav = () => {
+      raf = false;
+      const line = 160;
+      if (afterOlympic && afterOlympic.getBoundingClientRect().top <= line) {
+        subLinks.forEach((a) => a.classList.remove("dang"));
         return;
       }
-      let activeId = trackedSections[0].id;
-      for (const item of trackedSections) {
-        if (item.el.getBoundingClientRect().top <= anchorLine) {
-          activeId = item.id;
-        }
+      let active = sections[0].id;
+      for (const s of sections) {
+        if (s.el.getBoundingClientRect().top <= line) active = s.id;
       }
-      subnavPills.forEach((pill) => {
-        pill.classList.toggle("is-active", pill.dataset.section === activeId);
+      subLinks.forEach((a) => {
+        if (a.classList.contains("ml-cta")) return;
+        a.classList.toggle("dang", a.dataset.sec === active);
       });
     };
-
-    const requestSync = () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(syncActiveSubnav);
+    const onScroll = () => {
+      if (!raf) {
+        raf = true;
+        requestAnimationFrame(syncNav);
       }
     };
-
-    window.addEventListener("scroll", requestSync, { passive: true });
-    window.addEventListener("resize", requestSync, { passive: true });
-    subnavPills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        subnavPills.forEach((p) => p.classList.toggle("is-active", p === pill));
-      });
-    });
-    syncActiveSubnav();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    syncNav();
   }
 
-  const dock = document.querySelector("#floating-dock");
+  const dock = document.querySelector("#tl-cum");
   const footer = document.querySelector("#site-footer");
   if (dock && footer && "IntersectionObserver" in window) {
-    const dockObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          dock.classList.toggle("is-hidden", entry.isIntersecting);
-        });
-      },
+    new IntersectionObserver(
+      (entries) => entries.forEach((e) => dock.classList.toggle("is-hidden", e.isIntersecting)),
       { threshold: 0.1 }
-    );
-    dockObserver.observe(footer);
+    ).observe(footer);
   }
 
-  // 6. Interactive 10-point Buyer Checklist
-  const checklistEl = document.querySelector("#buyer-checklist");
-  const checklistCount = document.querySelector("#checklist-count");
-  const checklistSendBtn = document.querySelector("#checklist-send-btn");
-
-  const getChecklistState = () => {
-    if (!checklistEl) return { checked: [], unchecked: [] };
-    const boxes = Array.from(checklistEl.querySelectorAll('input[type="checkbox"]'));
-    return {
-      checked: boxes.filter((b) => b.checked).map((b) => b.value),
-      unchecked: boxes.filter((b) => !b.checked).map((b) => b.value),
-      total: boxes.length,
-    };
-  };
-
-  if (checklistEl && checklistCount) {
-    const updateCount = () => {
-      const { checked, total } = getChecklistState();
-      checklistCount.textContent = `${checked.length} / ${total}`;
-    };
-    checklistEl.addEventListener("change", updateCount);
-    updateCount();
+  // 4. Native image zoom lightbox
+  const dlg = document.querySelector("#img-dlg");
+  if (dlg && typeof dlg.showModal === "function") {
+    const dlgImg = dlg.querySelector("img");
+    const dlgCap = dlg.querySelector("#dlg-cap");
+    document.querySelectorAll("[data-zoom]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        dlgImg.src = a.dataset.zoom;
+        dlgImg.alt = a.dataset.cap || "";
+        dlgCap.textContent = a.dataset.cap || "";
+        dlg.showModal();
+      });
+    });
+    dlg.querySelector(".dlg-close")?.addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => {
+      const r = dlg.getBoundingClientRect();
+      if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) {
+        dlg.close();
+      }
+    });
   }
 
-  // 7. Consultation Form — Live Preview, Blur Validation & 1-Click Zalo Open
-  const form = document.querySelector("#consult-form");
-  const formCard = document.querySelector("#consult-card");
-  const previewEl = document.querySelector("#message-preview");
-  const statusEl = document.querySelector("#form-status");
-  const phoneInput = document.querySelector("#lead-phone");
-  const phoneError = document.querySelector("#phone-error");
-  const copyOnlyBtn = document.querySelector("#copy-only-btn");
+  // 5. Clean 4-field consultation form -> 1-click copy + direct Zalo open
+  const form = document.querySelector("#ol-form");
+  const formCard = document.querySelector("#qx-form-card");
+  const nameEl = document.querySelector("#f-name");
+  const phoneEl = document.querySelector("#f-phone");
+  const zoneEl = document.querySelector("#f-zone");
+  const errName = document.querySelector("#err-name");
+  const errPhone = document.querySelector("#err-phone");
+  const statusEl = document.querySelector("#f-status");
 
-  const copyTextQuietly = (text) => {
+  const copyQuietly = (text) => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
     }
-    try {
-      const helper = document.createElement("textarea");
-      helper.value = text;
-      helper.setAttribute("readonly", "");
-      helper.style.position = "fixed";
-      helper.style.opacity = "0";
-      document.body.appendChild(helper);
-      helper.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(helper);
-      return Promise.resolve(ok);
-    } catch {
-      return Promise.resolve(false);
-    }
+    return Promise.resolve(false);
   };
 
-  const validatePhone = () => {
-    if (!phoneInput || !phoneError) return true;
-    const raw = phoneInput.value.trim();
-    if (!raw) {
-      phoneInput.removeAttribute("aria-invalid");
-      phoneError.hidden = true;
-      return true;
-    }
-    const digits = raw.replace(/[\s.\-()+]/g, "");
-    const valid = /^(0|84)?\d{9,10}$/.test(digits);
-    if (!valid) {
-      phoneInput.setAttribute("aria-invalid", "true");
-      phoneError.textContent = "Số điện thoại chưa đúng định dạng (ví dụ: 0912 345 678).";
-      phoneError.hidden = false;
-      return false;
-    }
-    phoneInput.removeAttribute("aria-invalid");
-    phoneError.hidden = true;
-    return true;
-  };
-
-  const buildInquiryMessage = () => {
-    if (!form) return "Chào chị Lương, tôi muốn tìm hiểu thông tin dự án Vinhomes Olympic.";
-    const purpose = form.querySelector('input[name="purpose"]:checked')?.value || "Tìm hiểu dự án Vinhomes Olympic";
-    const zones = Array.from(form.querySelectorAll('input[name="zone"]:checked')).map((el) => el.value);
-    const name = form.elements.namedItem("name")?.value.trim() || "";
-    const phone = form.elements.namedItem("phone")?.value.trim() || "";
-    const budget = form.querySelector('input[name="budget"]:checked')?.value || "";
-    const note = form.elements.namedItem("note")?.value.trim() || "";
-
-    const lines = ["Chào chị Lương,"];
-    if (name) lines.push(`Tôi là: ${name}${phone ? ` (${phone})` : ""}.`);
-    else if (phone) lines.push(`SĐT/Zalo: ${phone}.`);
-    lines.push(`Nhu cầu: ${purpose}.`);
-    if (zones.length) lines.push(`Quan tâm: ${zones.join(", ")}.`);
-    if (budget) lines.push(`Tầm tài chính dự kiến: ${budget}.`);
-    if (note) lines.push(`Ghi chú thêm: ${note}`);
-    lines.push("Nhờ chị gửi thông tin đối chiếu mới nhất giúp tôi.");
-    return lines.join("\n");
-  };
-
-  const refreshPreview = () => {
-    if (previewEl) previewEl.textContent = buildInquiryMessage();
-  };
-
-  const highlightFormCard = () => {
-    if (!formCard) return;
-    formCard.classList.remove("is-highlighted");
-    void formCard.offsetWidth;
-    formCard.classList.add("is-highlighted");
-    window.setTimeout(() => formCard.classList.remove("is-highlighted"), 1800);
-  };
+  // Prefill zone from 4-zone cards or other project cards
+  document.querySelectorAll("[data-zone]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      if (zoneEl) {
+        const val = trigger.dataset.zone;
+        const match = Array.from(zoneEl.options).find((o) => o.value === val);
+        if (match) zoneEl.value = val;
+      }
+      if (formCard) {
+        formCard.classList.remove("is-flash");
+        void formCard.offsetWidth;
+        formCard.classList.add("is-flash");
+        setTimeout(() => formCard.classList.remove("is-flash"), 1500);
+      }
+    });
+  });
 
   if (form) {
-    refreshPreview();
+    const checkName = () => {
+      const ok = nameEl.value.trim().length > 0;
+      nameEl.setAttribute("aria-invalid", String(!ok));
+      errName.textContent = ok ? "" : "Vui lòng nhập họ tên để Lương tiện xưng hô.";
+      errName.hidden = ok;
+      return ok;
+    };
 
-    form.addEventListener("input", () => {
-      refreshPreview();
-      if (statusEl) statusEl.textContent = "";
-    });
-    form.addEventListener("change", () => {
-      refreshPreview();
-      if (statusEl) statusEl.textContent = "";
-    });
+    const checkPhone = () => {
+      const digits = phoneEl.value.trim().replace(/[\s.\-()+]/g, "");
+      const ok = /^(0|84)?\d{9,10}$/.test(digits);
+      phoneEl.setAttribute("aria-invalid", String(!ok));
+      errPhone.textContent = ok ? "" : "Số điện thoại chưa đúng (ví dụ: 0912 345 678).";
+      errPhone.hidden = ok;
+      return ok;
+    };
 
-    if (phoneInput) {
-      phoneInput.addEventListener("blur", validatePhone);
-    }
+    nameEl.addEventListener("blur", checkName);
+    phoneEl.addEventListener("blur", checkPhone);
 
-    if (copyOnlyBtn) {
-      copyOnlyBtn.addEventListener("click", async () => {
-        const msg = buildInquiryMessage();
-        const copied = await copyTextQuietly(msg);
-        if (statusEl) {
-          statusEl.textContent = copied
-            ? "Đã sao chép nội dung! Anh/chị có thể dán trực tiếp vào Zalo chị Lương."
-            : "Vui lòng chọn nội dung trong khung trên để sao chép thủ công.";
-        }
-      });
-    }
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const okName = checkName();
+      const okPhone = checkPhone();
+      if (!okName) { nameEl.focus(); return; }
+      if (!okPhone) { phoneEl.focus(); return; }
 
-    // 1-Click Submit: synchronously open Zalo in user gesture + copy message
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!validatePhone()) {
-        phoneInput.focus();
-        return;
-      }
+      const intent = form.querySelector('input[name="quan_tam"]:checked')?.value || "Tìm hiểu dự án Vinhomes Olympic";
+      const zone = zoneEl?.value || "Vinhomes Olympic";
+      const message = [
+        "Chào chị Lương,",
+        `Tôi là ${nameEl.value.trim()} (${phoneEl.value.trim()}).`,
+        `Nhu cầu: ${intent}.`,
+        `Quan tâm: ${zone}.`,
+        "Nhờ chị gửi thông tin đối chiếu mới nhất về dự án giúp tôi."
+      ].join("\n");
 
-      const msg = buildInquiryMessage();
-      // Open Zalo synchronously inside click/submit gesture so popup blockers never block it
+      // Synchronously open Zalo inside submit gesture so browsers never block it
       window.open(ZALO_URL, "_blank", "noopener,noreferrer");
 
-      copyTextQuietly(msg).then((copied) => {
-        if (!statusEl) return;
+      copyQuietly(message).then((copied) => {
         statusEl.textContent = copied
-          ? "Đã mở Zalo chị Lương & sao chép sẵn nội dung — anh/chị chỉ cần Dán (Paste) gửi đi!"
-          : "Đã mở Zalo chị Lương. Nếu chưa tự sao chép, anh/chị bấm nút Sao chép ở khung trên rồi dán vào Zalo.";
+          ? "Đã mở Zalo Đàm Lương & sao chép sẵn nội dung — anh/chị chỉ cần Dán (Paste) gửi đi!"
+          : "Đã mở Zalo Đàm Lương — anh/chị có thể nhắn trực tiếp ngay.";
       });
     });
-
-    // Contextual prefill links throughout the page (Zone cards, Global Gate, SpringBay, Services)
-    document.querySelectorAll("[data-zone-select], [data-purpose]").forEach((trigger) => {
-      trigger.addEventListener("click", () => {
-        const targetPurpose = trigger.dataset.purpose;
-        const targetZone = trigger.dataset.zoneSelect;
-
-        if (targetPurpose) {
-          const radio = form.querySelector(`input[name="purpose"][value="${CSS.escape(targetPurpose)}"]`);
-          if (radio) radio.checked = true;
-        }
-        if (targetZone) {
-          form.querySelectorAll('input[name="zone"]').forEach((cb) => {
-            cb.checked = cb.value === targetZone;
-          });
-        }
-        refreshPreview();
-        highlightFormCard();
-      });
-    });
-
-    // Checklist button -> opens Zalo directly with summary + copies text
-    if (checklistSendBtn) {
-      checklistSendBtn.addEventListener("click", () => {
-        const { checked, unchecked } = getChecklistState();
-        const noteField = form.elements.namedItem("note");
-        const summary =
-          checked.length > 0 && unchecked.length > 0
-            ? `Đã kiểm tra ${checked.length}/10 mục trong Checklist Olympic, nhờ chị tư vấn thêm ${unchecked.length} mục còn lại.`
-            : "Nhờ chị Lương rà soát giúp Checklist 10 việc trước khi xuống tiền tại Vinhomes Olympic.";
-        if (noteField) noteField.value = summary;
-        refreshPreview();
-        const msg = buildInquiryMessage();
-        window.open(ZALO_URL, "_blank", "noopener,noreferrer");
-        copyTextQuietly(msg).then((copied) => {
-          if (statusEl) {
-            statusEl.textContent = copied
-              ? "Đã mở Zalo & sao chép sẵn nội dung Checklist — anh/chị chỉ cần Dán gửi chị Lương!"
-              : "Đã mở Zalo chị Lương.";
-          }
-        });
-      });
-    }
   }
 })();
