@@ -1,62 +1,42 @@
-# Đàm Lương — agent website
+# Đàm Lương — Vinhomes Olympic & Personal Property Adviser Website
 
-Static Vietnamese website. Open `index.html` directly, or serve this directory locally:
+Updated 2026-12-10. Static Vietnamese website; no build step or package installation is required.
 
-```powershell
+## This revision — Vinhomes Olympic Focus & Upgraded UX (2026-12-10)
+
+Redesigned using the `ui-ux-pro-max` design system while preserving Đàm Lương's warm alabaster, deep architectural forest green, champagne gold, and `Lora` editorial typography (paired with Vietnamese-native `Be Vietnam Pro`).
+
+### Key sections (single-page, Olympic-first flow)
+1. **Hero (`#top`)**: Vinhomes Olympic (*Khu đô thị thể thao Quốc tế Hà Nội*) overview, 4 key metrics (`9.171 ha`, `~751.000` residents, `135.000`-seat stadium, `84,7%` site clearance), status badge (`Chưa mở bán chính thức`), 1-click Zalo CTA, official sports complex aerial rendering, and Đàm Lương adviser mini-card.
+2. **4 Phân khu A · B · C · D Explorer (`#phan-khu`)**: Official 1/500 master plan map (click-to-zoom lightbox), interactive zone filter tabs, 4 detailed zone cards with 1/500 perspectives and stats, plus a side-by-side comparison table.
+3. **Vị trí & Tiến độ (`#tien-do`)**: 4 source-cited status cards (stadium `7/2027` target / `>70%` foundation & L1; `84,7%` site clearance as of `15/10/2026`; `411 ha` sports complex 1/500 approved; not yet open for sale under Luật KDBĐS 2023) plus 11 southern Hanoi communes and 5 major infrastructure corridors.
+4. **Đọc cho đúng (`#doc-cho-dung`)**: 3-tier scale clarification (`16.093 ha` 1/2.000 zoning vs. `9.171 ha` Vingroup Decision 6276 project vs. `>411 ha` sports complex) and 4-name reference table (*Khu đô thị thể thao Olympic*, *Khu đô thị thể thao Quốc tế Hà Nội*, *Global Sportia*, *Vinhomes Olympic*).
+5. **Góc nhìn & Checklist 10 việc (`#checklist`)**: 5 long-term value pillars and an interactive, un-gated 10-point buyer checklist with live progress counter and 1-click Zalo consultation handoff.
+6. **Hỏi đáp & Nguồn đối chiếu (`#hoi-dap`)**: 6 honest FAQs and a collapsible list of 15 primary/press sources (Hanoi Dept. of Planning & Architecture, Luật KDBĐS 2023, VnExpress, VietNamNet, Dân trí, Tiền Phong, Znews, CafeF, Hà Nội Mới, Báo Tin tức, Mekong ASEAN).
+7. **Tư vấn & Đăng ký 1 chạm qua Zalo (`#tu-van`)**: Always-visible consultation form with 1-tap intent pills, multi-select zone/project chips, optional budget/notes, blur phone validation (preserves inputs on error), live Zalo message preview, and synchronous **1-click copy + direct Zalo open** (`https://zalo.me/84332610703`).
+8. **Về Đàm Lương, Dự án khác & Chuyện làm nghề (`#ve-dam-luong`, `#chuyen-lam-nghe`)**: Preserves Đàm Lương's byte-for-byte original portrait, 3 core services, Vinhomes Global Gate & LUMIÈRE SpringBay cards, 2 approved client cases, 5 original supplied photographs, Japanese interpretation credential, and collective Mayhomes MH26.1 recognition.
+
+## Files and publishing
+
+- `index.html`: complete page content, metadata, and JSON-LD structured data.
+- `assets/css/styles.css`: modular design tokens, responsive layout, accessibility states, and reduced-motion support.
+- `assets/js/main.js`: mobile menu, accessible `<dialog>` lightbox, 4-zone filter tabs, scrollspy subnav, interactive checklist, blur validation, and 1-click Zalo handoff.
+- `assets/img/olympic/`: 6 watermark-free official 1/500 planning maps and perspectives.
+- `assets/img/` & `assets/fonts/`: all original supplied Đàm Lương photos (byte-for-byte unchanged) and local `Lora-Regular.ttf`.
+- `content_provenance.md`: internal editorial and media provenance record; not needed for hosting.
+
+To publish to GitHub Pages (`damluong.com`), upload `index.html` and the entire `assets/` folder to the repository root while keeping the existing `CNAME` and GitHub Pages settings.
+
+For local preview:
+```bash
 python -m http.server 8765 --bind 127.0.0.1
 ```
+Then open `http://127.0.0.1:8765/`.
 
-Then open http://127.0.0.1:8765/. No build, installation, or hosted service is required.
+## Backup & Content Boundaries
 
-## Design
-
-The homepage follows established personal-agent layouts: property-led opening, agent profile, featured projects, services, evidence of work, process, questions, and direct contact. Its primary structural reference is [Jade Mills Estates](https://jademillsestates.com/). Related references: [Huynh Vo](https://huynhvo.com/) and [Ryan Serhant](https://ryanserhant.com/). All layout code and copy were written for this project; reference-site photographs, branding, and client reviews were not imported.
-
-## Files
-
-- `index.html`: page content, navigation, FAQs, and structured data.
-- `assets/css/styles.css`: desktop/mobile layout and typography.
-- `assets/js/main.js`: mobile menu, current year, certificate dialog, contextual enquiry drafting, and mobile keyboard-focus clearance.
-- `assets/img/`: existing project imagery and new monogram favicon.
-- `assets/fonts/`: locally served Lora variable font and its SIL Open Font License. Vietnamese coverage is documented in [Google Fonts metadata](https://github.com/google/fonts/blob/main/ofl/lora/METADATA.pb).
-
-## Content provenance
-
-The existing `content_approval_checklist.md` and media manifest were used for project and experience wording. The certificate is a **team award** for Mayhomes room MH26.1, January and February 2026. It is not presented as an individual award or developer endorsement. Featured project renderings are labeled as illustrations. Current prices, live property availability, client quotations, transaction counts, and return claims were not supplied and are not invented.
-
-Phone/Zalo: `+84332610703`. Facebook: `https://www.facebook.com/kem.kem.79`.
-
-The October 2 follow-up replaces the event selfie with the existing office photograph and adds two dated case studies. Case narratives are explicitly attributed to Đàm Lương's own posts, not presented as client testimonials. See `content_provenance.md` for exact source records and approval entries. Client-approved quotes and a dedicated professional portrait were unavailable; testimonials are deferred until approved material is supplied.
-
-This is a local redesign. There is no publishing or deployment step in this change.
-
-## Validation
-
-Chromium checks cover image loading, internal anchors, unique IDs, structured-data parsing, consistent contact links, and horizontal overflow at 320, 390, 580, 768, 800, 900, 960, 961, 1024, and 1440 pixels. Interaction checks cover mobile navigation, short landscape menus, Escape behavior, keyboard-operated case and FAQ entries, certificate dialog closing/focus restoration, draft-copy success and denial, and navigation without JavaScript. Automated axe-core checks cover WCAG 2 A/AA, 2.1 AA, and 2.2 AA rules at desktop and mobile widths. Desktop and mobile screenshots were inspected visually; automated checks do not establish complete accessibility compliance.
-
-The original site is preserved in `../site-backup-before-redesign-2026-10-02/`.
-
-The version before the portrait/case-study follow-up is preserved in `../site-backup-before-client-cases-2026-10-02/`.
-
-## Final review improvements
-
-Reading text and tap targets were enlarged; case details use native disclosures to keep the page easier to scan. The short landscape menu scrolls within the available viewport. Certificate viewing uses a native image link enhanced with a dialog. The enquiry composer accepts a purpose, area/project, and optional note; it copies a draft for the visitor to paste into Zalo. It sends no messages and requires no backend. Clipboard denial exposes a selectable draft.
-
-The source photograph with visible document details was replaced by an existing project photograph whose source post date is shown. Unused assets are preserved in `../site-private-assets-review-2026-10-02/`, outside the served site. The version before this review is preserved in `../site-backup-before-final-review-2026-10-02/`.
-
-
-## Selected archive and supplied-photo revision — 2026-10-03
-
-The website base is the user-selected `../site-20261003T153652Z-1-001.zip`. The rejected modern premium revision is preserved separately in `../site-backup-before-archive-restoration/`.
-
-The original cream/green design, Lora typography, hero, section order and project content are retained. Six original JPEGs from `../Chi Huong [03-10-2026 22_34].zip` are used: one profile photograph and five gallery images. Full images open through the existing accessible dialog, with native image links available without JavaScript. No photo modification or fabricated client statements are introduced. See `content_provenance.md` for file mapping.
-
-The photo gallery is independent of the dated case histories. The newer project detail pages and Inter font are absent from this restored website. This revision is local and has not been published.
-Validation for this restored revision: 43 website checks and 16 gallery checks passed in Chromium. All six supplied JPEGs retain their original bytes. Desktop/mobile layouts, full-size image viewing, keyboard focus restoration and native no-script image links were verified.
-
-
-## Caption cleanup — 2026-10-05
-
-At the user's request, photo captions, source lines, date badges and repetitive case explanations were removed from the visible website. Concise service examples, team recognition, interpretation experience and direct Facebook/phone/Zalo links remain. Source records are retained in `content_provenance.md` for editorial verification. Images retain their original files and accessible descriptions. The previous version is preserved in `../site-backup-before-caption-cleanup-2026-10-05/`.
-
-Photo-frame and Facebook update, 2026-10-05: the offset decorative outline is replaced with a border aligned to the photo container. Visible illustration labels were removed at the user's request. Facebook is accessible from the main navigation and mobile contact bar at https://www.facebook.com/kem.kem.79 . Eight responsive widths and full-size viewing were reviewed. The design target is a clear, credible and approachable personal adviser website. The prior version is backed up in ../site-backup-before-frame-facebook-2026-10-05/.
+- Contact: `+84332610703`; Zalo: `https://zalo.me/84332610703`; Facebook: `https://www.facebook.com/kem.kem.79`.
+- Previous site backed up at `../site-backup-before-olympic-redesign-2026-12-10/`.
+- All 6 user-supplied photographs remain byte-for-byte unchanged (SHA-256 verified).
+- Competitor-watermarked flycam photos, personal portraits, videos, and branded PDF assets were excluded.
+- Independent advisory disclaimer is clearly displayed in the hero and footer; no live prices, unverified unit stock, or official developer representation claims are made.
