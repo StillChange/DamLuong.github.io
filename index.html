@@ -28,21 +28,78 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&amp;display=swap">
   <link rel="preload" href="assets/img/olympic/khu-lien-hop-the-thao.jpg" as="image">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script defer src="assets/js/main.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <script defer src="assets/js/main.js?v=3"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    "name": "Đàm Lương",
-    "url": "https://damluong.com/",
-    "image": "https://damluong.com/assets/img/dam-luong-lobby-portrait.jpg",
-    "description": "Tư vấn độc lập bất động sản Vinhomes Olympic (Khu đô thị thể thao Quốc tế Hà Nội), Vinhomes Global Gate và Masterise Homes tại Hà Nội.",
-    "areaServed": "Hà Nội và khu vực lân cận, Việt Nam",
-    "telephone": "+84332610703",
-    "sameAs": ["https://www.facebook.com/kem.kem.79"]
+    "@graph": [
+      {
+        "@type": "RealEstateAgent",
+        "name": "Đàm Lương",
+        "url": "https://damluong.com/",
+        "image": "https://damluong.com/assets/img/dam-luong-lobby-portrait.jpg",
+        "description": "Tư vấn độc lập bất động sản Vinhomes Olympic (Khu đô thị thể thao Quốc tế Hà Nội), Vinhomes Global Gate và Masterise Homes tại Hà Nội.",
+        "areaServed": "Hà Nội và khu vực lân cận, Việt Nam",
+        "telephone": "+84332610703",
+        "sameAs": ["https://www.facebook.com/kem.kem.79"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Vinhomes Olympic ở đâu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ở cửa ngõ phía Nam Hà Nội, trên địa bàn 11 xã, phường: Thanh Liệt, Đại Thanh, Ngọc Hồi, Nam Phù, Thường Tín, Hồng Vân, Chương Dương, Thượng Phúc, Tam Hưng, Thanh Oai và Dân Hòa — dọc Quốc lộ 1A, cao tốc Pháp Vân – Cầu Giẽ, Quốc lộ 21C và Vành đai 4."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ai là chủ đầu tư dự án Khu đô thị thể thao Olympic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vingroup, theo Quyết định số 6276 ngày 17/12/2025 của UBND TP Hà Nội. Báo cáo SSI tháng 10/2026 ghi nhận Vinhomes nắm giữ 35% lợi ích kinh tế tại dự án."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Dự án Vinhomes Olympic rộng bao nhiêu hecta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Quy hoạch phân khu của cả vùng khoảng 16.093 ha, gồm bốn phân khu A, B, C, D. Dự án đầu tư của Vingroup rộng khoảng 9.171 ha nằm bên trong khung quy hoạch đó."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quy hoạch 1/500 Vinhomes Olympic đã duyệt chưa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Khu liên hợp thể thao hơn 411 ha đã được phê duyệt từ tháng 12/2025. Phần đô thị của 4 phân khu đã có hồ sơ bản vẽ lấy ý kiến nhưng chưa công bố đầy đủ số quyết định phê duyệt chính thức."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Đã mua được nhà ở khu Vinhomes Olympic chưa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chưa có thông báo mở bán và bảng giá chính thức. Theo Luật Kinh doanh bất động sản 2023 (số 29/2023/QH15, Điều 23, 24, 26), nhà ở hình thành trong tương lai chỉ được bán khi đủ điều kiện pháp lý."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bao giờ dự án Vinhomes Olympic hoàn thành?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sân vận động trung tâm có mục tiêu hoàn thành tháng 7/2027. Với toàn dự án, báo chí ghi nhận hai mốc: mục tiêu đồng bộ tháng 2/2030 (Dân trí) và hoàn thành toàn khu năm 2035 (CafeF)."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -80,7 +137,7 @@
         <img class="mark-svg" src="assets/img/favicon.svg?v=2" width="40" height="40" alt="" aria-hidden="true">
         <span class="mark-t">
           <b>Đàm Lương</b>
-          <span>Tư vấn bất động sản Vinhomes</span>
+          <span>Tư vấn BĐS Vinhomes</span>
         </span>
       </a>
 
@@ -110,6 +167,7 @@
         <a href="#lien-he" data-sec="lien-he">Liên hệ</a>
       </div>
     </nav>
+    <div class="read-bar" aria-hidden="true"><i id="read-bar-fill"></i></div>
   </header>
 
   <main id="noi-dung">
@@ -147,11 +205,11 @@
           </a>
         </figure>
 
-        <!-- High-converting Hero Lead Card with miniature 3-page visual -->
+        <!-- High-converting Hero Lead Card with Adviser Trust + PDF Dossier Preview -->
         <div class="ol-qua">
           <div class="ol-qua-head">
             <div>
-              <span class="qua-tag">Miễn phí · Đối chiếu nguồn</span>
+              <span class="qua-tag">Miễn phí · Bản PDF 5 trang</span>
               <h2>Nhận bộ thông tin Olympic</h2>
             </div>
             <div class="mini-fan" aria-hidden="true">
@@ -161,12 +219,15 @@
           </div>
           <ul>
             <li>Bản đồ quy hoạch 4 phân khu A, B, C, D rõ nét</li>
-            <li>Tổng hợp hạ tầng, GPMB và tiến độ cập nhật</li>
+            <li>Tổng hợp hạ tầng, GPMB &amp; tiến độ đối chiếu 15 nguồn</li>
             <li>Checklist 10 việc cần kiểm tra trước khi xuống tiền</li>
-            <li>Báo anh chị ngay khi có mặt bằng &amp; bảng giá chính thức</li>
+            <li>Báo sớm qua Zalo ngay khi có mặt bằng &amp; bảng giá chính thức</li>
           </ul>
-          <a class="btn btn-glow" href="#lien-he">Nhận thông tin qua Zalo →</a>
-          <p>Tài liệu tham khảo · Không yêu cầu đặt cọc · Không spam</p>
+          <a class="btn btn-glow" href="#lien-he">Nhận PDF &amp; tư vấn qua Zalo →</a>
+          <div class="qua-adv">
+            <img src="assets/img/dam-luong-lobby-portrait.jpg" width="960" height="1280" alt="Đàm Lương">
+            <span><b>Đàm Lương</b> · Tư vấn trực tiếp Hà Nội (Việt – Nhật) · Không spam</span>
+          </div>
         </div>
       </div>
     </section>
@@ -256,22 +317,22 @@
           </div>
 
           <div class="bar-list">
-            <div class="bar-row">
+            <div class="bar-row is-selected" data-zone-bar="B" tabindex="0" role="button" aria-label="Chọn Phân khu B trên bản đồ">
               <div class="bar-lbl"><b>Phân khu B</b><small>Sân vận động &amp; lõi thể thao</small></div>
               <div class="bar-track"><span class="bar-fill bar-b" style="width:100%"></span></div>
               <div class="bar-val"><b>3.118,2 ha</b><small>186.760 dân</small></div>
             </div>
-            <div class="bar-row">
+            <div class="bar-row" data-zone-bar="D" tabindex="0" role="button" aria-label="Chọn Phân khu D trên bản đồ">
               <div class="bar-lbl"><b>Phân khu D</b><small>Biệt thự &amp; sân golf ~315 ha</small></div>
               <div class="bar-track"><span class="bar-fill bar-d" style="width:81.1%"></span></div>
               <div class="bar-val"><b>2.528,8 ha</b><small>183.750 dân</small></div>
             </div>
-            <div class="bar-row">
+            <div class="bar-row" data-zone-bar="A" tabindex="0" role="button" aria-label="Chọn Phân khu A trên bản đồ">
               <div class="bar-lbl"><b>Phân khu A</b><small>Đô thị TOD &amp; ga Ngọc Hồi</small></div>
               <div class="bar-track"><span class="bar-fill bar-a" style="width:60.3%"></span></div>
               <div class="bar-val"><b>1.879,9 ha</b><small>189.659 dân</small></div>
             </div>
-            <div class="bar-row">
+            <div class="bar-row" data-zone-bar="C" tabindex="0" role="button" aria-label="Chọn Phân khu C trên bản đồ">
               <div class="bar-lbl"><b>Phân khu C</b><small>Dịch vụ &amp; nghỉ dưỡng ven sông</small></div>
               <div class="bar-track"><span class="bar-fill bar-c" style="width:58.3%"></span></div>
               <div class="bar-val"><b>1.819,3 ha</b><small>190.572 dân</small></div>
@@ -459,28 +520,30 @@
         </div>
 
         <!-- Clean Open 10-point Checklist Disclosure (Value advantage over competitor's locked PDF!) -->
-        <details class="chk-panel">
+        <details class="chk-panel" id="chk-panel">
           <summary>
-            <span><b>Checklist 10 việc trước khi xuống tiền</b> — Mở xem &amp; tự kiểm tra miễn phí <em id="chk-count">(0/10)</em></span>
+            <span><b>Checklist 10 việc trước khi xuống tiền</b> — Tự đánh dấu &amp; lưu tiến độ miễn phí <em id="chk-count">(0/10)</em></span>
             <svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg>
           </summary>
           <div class="chk-body">
+            <div class="chk-prog" aria-hidden="true"><i id="chk-prog-fill"></i></div>
             <ol class="chk-grid" id="chk-list">
-              <li><label><input type="checkbox"><span>1. Xác định rõ mục tiêu: ở thực 3–5 năm, đầu tư trung hạn hay tích sản 10 năm.</span></label></li>
-              <li><label><input type="checkbox"><span>2. Chọn phân khu (A, B, C, D) khớp tuyến di chuyển và loại hình sản phẩm mong muốn.</span></label></li>
-              <li><label><input type="checkbox"><span>3. Đối chiếu số quyết định phê duyệt 1/500 chính thức của đúng phân khu định mua.</span></label></li>
-              <li><label><input type="checkbox"><span>4. Kiểm tra văn bản đủ điều kiện bán nhà hình thành trong tương lai (Luật KDBĐS 2023).</span></label></li>
-              <li><label><input type="checkbox"><span>5. Xác minh pháp lý và đơn vị nhận tiền trước mọi khoản giữ chỗ hoặc đặt cọc.</span></label></li>
-              <li><label><input type="checkbox"><span>6. So sánh mặt bằng giá dự kiến với khu vực Thường Tín, Thanh Trì, Ocean Park.</span></label></li>
-              <li><label><input type="checkbox"><span>7. Tính kịch bản dòng tiền an toàn nếu vay ngân hàng sau thời gian hỗ trợ lãi suất.</span></label></li>
-              <li><label><input type="checkbox"><span>8. Đi thực địa kiểm tra đường tiếp cận, ranh giới giải phóng mặt bằng và tiện ích xung quanh.</span></label></li>
-              <li><label><input type="checkbox"><span>9. Đối chiếu tiến độ hạ tầng quanh khu (Vành đai 4, ga Ngọc Hồi, trường học).</span></label></li>
-              <li><label><input type="checkbox"><span>10. Chuẩn bị sẵn phương án cho thuê hoặc chuyển nhượng nếu chưa ở ngay khi nhận nhà.</span></label></li>
+              <li><label><input type="checkbox" data-chk-id="1"><span>1. Xác định rõ mục tiêu: ở thực 3–5 năm, đầu tư trung hạn hay tích sản 10 năm.</span></label></li>
+              <li><label><input type="checkbox" data-chk-id="2"><span>2. Chọn phân khu (A, B, C, D) khớp tuyến di chuyển và loại hình sản phẩm mong muốn.</span></label></li>
+              <li><label><input type="checkbox" data-chk-id="3"><span>3. Đối chiếu số quyết định phê duyệt 1/500 chính thức của đúng phân khu định mua.</span></label></li>
+              <li><label><input type="checkbox" data-chk-id="4"><span>4. Kiểm tra văn bản đủ điều kiện bán nhà hình thành trong tương lai (Luật KDBĐS 2023).</span></label></li>
+              <li><label><input type="checkbox" data-chk-id="5"><span>5. Xác minh pháp lý và đơn vị nhận tiền trước mọi khoản giữ chỗ hoặc đặt cọc.</span></label></li>
+              <li><label><input type="checkbox" data-chk-id="6"><span>6. So sánh mặt bằng giá dự kiến với khu vực Thường Tín, Thanh Trì, Ocean Park.</span></label></li>
+              <li><label><input type="checkbox" data-chk-id="7"><span>7. Tính kịch bản dòng tiền an toàn nếu vay ngân hàng sau thời gian hỗ trợ lãi suất.</span></label></li>
+              <li><label><input type="checkbox" data-chk-id="8"><span>8. Đi thực địa kiểm tra đường tiếp cận, ranh giới giải phóng mặt bằng và tiện ích xung quanh.</span></label></li>
+              <li><label><input type="checkbox" data-chk-id="9"><span>9. Đối chiếu tiến độ hạ tầng quanh khu (Vành đai 4, ga Ngọc Hồi, trường học).</span></label></li>
+              <li><label><input type="checkbox" data-chk-id="10"><span>10. Chuẩn bị sẵn phương án cho thuê hoặc chuyển nhượng nếu chưa ở ngay khi nhận nhà.</span></label></li>
             </ol>
             <div class="chk-foot">
-              <p>Cần Lương kiểm tra nhanh các mục pháp lý &amp; quy hoạch giúp anh chị?</p>
-              <a class="btn btn-glow" href="https://zalo.me/84332610703" target="_blank" rel="noopener noreferrer">Nhắn Zalo kiểm tra cùng Lương →</a>
+              <p id="chk-hint">Đánh dấu các mục anh chị đã kiểm tra — bấm nút bên cạnh để gửi nhanh các mục còn băn khoăn cho Lương qua Zalo.</p>
+              <button class="btn btn-glow" type="button" id="chk-send-zalo">Gửi mục cần hỏi cho Lương qua Zalo →</button>
             </div>
+            <p class="chk-status" id="chk-status" role="status" aria-live="polite"></p>
           </div>
         </details>
       </div>
@@ -563,47 +626,48 @@
             </div>
           </button>
 
-          <!-- Page 2 (Right fanned): 10-point checklist sheet -->
-          <div class="qx-trang qx-p2" aria-hidden="true">
+          <!-- Page 2 (Right fanned): 10-point checklist sheet — right-aligned peek so zero words clip -->
+          <a class="qx-trang qx-p2" href="#goc-nhin" data-open-chk aria-label="Mở Checklist 10 việc trước khi xuống tiền">
             <div class="sheet-mini sheet-chk">
-              <span class="sheet-tag">CHECKLIST 10 VIỆC</span>
-              <b>Trước khi xuống tiền</b>
+              <span class="sheet-tag">TRANG 04 · PDF</span>
+              <b>Checklist 10 việc</b>
               <ul>
-                <li>✓ Xác định mục tiêu ở / đầu tư</li>
-                <li>✓ Chọn đúng phân khu A–D</li>
-                <li>✓ Kiểm tra QĐ 1/500 chính thức</li>
-                <li>✓ Kiểm tra Luật KDBĐS 2023</li>
-                <li>✓ So sánh giá khu Nam &amp; Đông</li>
-                <li>✓ Lộ trình hạ tầng VĐ4 &amp; Ga</li>
+                <li>Mục tiêu mua ✓</li>
+                <li>Khu A–D ✓</li>
+                <li>QĐ 1/500 ✓</li>
+                <li>KDBĐS 2023 ✓</li>
+                <li>So sánh giá ✓</li>
+                <li>VĐ 4 · Ga ✓</li>
               </ul>
+              <span class="sheet-foot">Mở checklist →</span>
             </div>
-          </div>
+          </a>
 
           <!-- Page 3 (Center glossy cover): Đàm Lương Olympic Dossier -->
           <a class="qx-trang qx-p3" href="#qx-form-card" data-flash-form>
             <div class="cover-top">
-              <span class="cover-pill">Tài liệu tham khảo · Miễn phí</span>
+              <span class="cover-pill">Bản PDF 5 trang · Miễn phí</span>
               <strong class="cover-title">Bộ thông tin<br><span>Vinhomes Olympic</span></strong>
-              <p class="cover-sub">Quy hoạch 4 phân khu · Tiến độ đối chiếu nguồn · Checklist 10 việc trước khi xuống tiền.</p>
+              <p class="cover-sub">Bản đồ 4 phân khu · Tiến độ 15 nguồn · Checklist 10 việc trước khi xuống tiền.</p>
             </div>
             <img class="cover-img" src="assets/img/olympic/khu-lien-hop-the-thao.jpg" width="800" height="533" loading="lazy" alt="Bìa bộ thông tin Vinhomes Olympic">
             <div class="cover-badge">
-              <span class="cover-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-chat"/></svg></span>
-              <b>Gửi qua Zalo Đàm Lương</b>
-              <small>Cập nhật liên tục khi có số QĐ 1/500 &amp; bảng giá chính thức</small>
+              <span class="cover-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ic-doc"/></svg></span>
+              <b>Tải PDF &amp; nhận cập nhật Zalo</b>
+              <small>Đàm Lương gửi ngay bản mới nhất khi có QĐ 1/500 &amp; bảng giá</small>
             </div>
           </a>
         </div>
 
         <!-- Left Middle: Value headline & Adviser strip -->
         <div class="qx-dau">
-          <p class="eyebrow">Tài liệu tham khảo · Tư vấn miễn phí</p>
+          <p class="eyebrow">Tài liệu tham khảo PDF 5 trang · Miễn phí</p>
           <h2 id="form-h2">Bộ thông tin Vinhomes Olympic</h2>
-          <p class="lead">Dự án chưa mở bán. Có thông tin mới đối chiếu được từ hồ sơ và chủ đầu tư, Lương gửi trực tiếp qua Zalo cho anh chị.</p>
+          <p class="lead">Dự án chưa mở bán. Điền nhanh thông tin bên cạnh để mở Zalo trao đổi trực tiếp với Lương và tải ngay bản PDF 5 trang đối chiếu nguồn mới nhất.</p>
           <ul class="qx-the">
+            <li>PDF 5 trang sắc nét</li>
             <li>Bản đồ 4 phân khu A–D</li>
-            <li>Hạ tầng &amp; tiến độ</li>
-            <li>Checklist 10 việc</li>
+            <li>Checklist 10 việc in được</li>
             <li>Báo sớm khi có bảng giá</li>
           </ul>
         </div>
@@ -667,10 +731,23 @@
 
             <button class="qx-nut" type="submit">
               <svg aria-hidden="true"><use href="#ic-chat"/></svg>
-              <span>Mở Zalo nhận thông tin miễn phí</span>
+              <span>Mở Zalo &amp; nhận bản PDF miễn phí</span>
             </button>
-            <p class="f-status" id="f-status" role="status" aria-live="polite"></p>
-            <p class="f-note">Tài liệu tham khảo · Không yêu cầu đặt cọc · Thông tin được đối chiếu nguồn · Không spam</p>
+
+            <div class="f-result" id="f-result" hidden aria-live="polite">
+              <p class="f-status" id="f-status"></p>
+              <pre class="f-msg-preview" id="f-msg-preview"></pre>
+              <div class="f-result-actions">
+                <button type="button" class="f-act-copy" id="f-copy-btn">Sao chép lại tin nhắn</button>
+                <a class="f-act-zalo" href="https://zalo.me/84332610703" target="_blank" rel="noopener noreferrer">Mở lại Zalo ↗</a>
+              </div>
+              <a class="f-pdf-btn" href="assets/docs/bo-thong-tin-vinhomes-olympic-dam-luong.pdf" download="Bo-thong-tin-Vinhomes-Olympic-Dam-Luong.pdf" target="_blank" rel="noopener noreferrer">
+                <svg aria-hidden="true"><use href="#ic-doc"/></svg>
+                <span>Tải ngay Bộ thông tin PDF (5 trang)</span>
+              </a>
+            </div>
+
+            <p class="f-note">Bản PDF 5 trang có đối chiếu 15 nguồn · Không yêu cầu đặt cọc · Không spam</p>
           </form>
         </div>
       </div>

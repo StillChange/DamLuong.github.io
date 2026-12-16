@@ -2,6 +2,27 @@
 
 (() => {
   const ZALO_URL = "https://zalo.me/84332610703";
+  const CHK_STORAGE_KEY = "damluong_olympic_chk_v1";
+
+  const copyQuietly = (text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return Promise.resolve(ok);
+    } catch {
+      return Promise.resolve(false);
+    }
+  };
 
   // 1. Dynamic copyright year
   const yr = document.querySelector("[data-year]");
@@ -36,9 +57,10 @@
     window.matchMedia("(min-width: 961px)").addEventListener("change", closeMenu);
   }
 
-  // 3. Interactive Map Pins (A, B, C, D) synced with 4 Zone Cards
+  // 3. Interactive Map Pins (A, B, C, D) synced with Zone Cards AND Proportional Scale Chart
   const pins = Array.from(document.querySelectorAll("[data-pin]"));
   const zoneCards = Array.from(document.querySelectorAll("[data-zone-card]"));
+  const zoneBars = Array.from(document.querySelectorAll("[data-zone-bar]"));
   if (pins.length && zoneCards.length) {
     const selectZone = (code, shouldScroll = false) => {
       pins.forEach((p) => {
@@ -53,6 +75,9 @@
           c.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
       });
+      zoneBars.forEach((b) => {
+        b.classList.toggle("is-selected", b.dataset.zoneBar === code);
+      });
     };
     pins.forEach((pin) => {
       pin.addEventListener("click", () => selectZone(pin.dataset.pin, true));
@@ -61,22 +86,85 @@
     zoneCards.forEach((card) => {
       card.addEventListener("mouseenter", () => selectZone(card.dataset.zoneCard, false));
     });
+    zoneBars.forEach((bar) => {
+      bar.addEventListener("click", () => selectZone(bar.dataset.zoneBar, false));
+      bar.addEventListener("mouseenter", () => selectZone(bar.dataset.zoneBar, false));
+      bar.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectZone(bar.dataset.zoneBar, false);
+        }
+      });
+    });
   }
 
-  // 4. Interactive 10-point Buyer Checklist counter
+  // 4. Interactive 10-point Buyer Checklist (localStorage persistence + progress bar + Zalo export)
+  const chkPanel = document.querySelector("#chk-panel");
   const chkList = document.querySelector("#chk-list");
   const chkCount = document.querySelector("#chk-count");
+  const chkProgFill = document.querySelector("#chk-prog-fill");
+  const chkSendBtn = document.querySelector("#chk-send-zalo");
+  const chkStatus = document.querySelector("#chk-status");
+
   if (chkList && chkCount) {
+    const boxes = Array.from(chkList.querySelectorAll('input[type="checkbox"]'));
+    try {
+      const saved = JSON.parse(localStorage.getItem(CHK_STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) {
+        boxes.forEach((b) => {
+          if (saved.includes(b.dataset.chkId)) b.checked = true;
+        });
+      }
+    } catch { /* ignore storage restrictions */ }
+
     const syncChk = () => {
-      const boxes = chkList.querySelectorAll('input[type="checkbox"]');
-      const checked = Array.from(boxes).filter((b) => b.checked).length;
-      chkCount.textContent = `(${checked}/${boxes.length})`;
+      const checkedIds = boxes.filter((b) => b.checked).map((b) => b.dataset.chkId);
+      const count = checkedIds.length;
+      chkCount.textContent = `(${count}/${boxes.length})`;
+      if (chkProgFill) chkProgFill.style.width = `${(count / boxes.length) * 100}%`;
+      try { localStorage.setItem(CHK_STORAGE_KEY, JSON.stringify(checkedIds)); } catch { /* ignore */ }
     };
     chkList.addEventListener("change", syncChk);
     syncChk();
+
+    if (chkSendBtn) {
+      chkSendBtn.addEventListener("click", () => {
+        const unchecked = boxes
+          .filter((b) => !b.checked)
+          .map((b) => b.parentElement?.querySelector("span")?.textContent?.trim())
+          .filter(Boolean);
+        const lines = [
+          "Chào chị Lương,",
+          "Tôi đang xem Checklist 10 việc Vinhomes Olympic trên damluong.com."
+        ];
+        if (unchecked.length > 0 && unchecked.length < boxes.length) {
+          lines.push("Nhờ chị kiểm tra & tư vấn giúp tôi các mục tôi chưa rõ sau:");
+          unchecked.forEach((item) => lines.push(`- ${item}`));
+        } else {
+          lines.push("Nhờ chị kiểm tra giúp tôi các mốc pháp lý 1/500, tiến độ và phương án chọn phân khu phù hợp.");
+        }
+        const msg = lines.join("\n");
+        window.open(ZALO_URL, "_blank", "noopener,noreferrer");
+        copyQuietly(msg).then((copied) => {
+          if (chkStatus) {
+            chkStatus.textContent = copied
+              ? "Đã mở Zalo Đàm Lương & sao chép sẵn danh sách mục cần hỏi — anh/chị chỉ cần Dán (Paste) gửi đi!"
+              : "Đã mở Zalo Đàm Lương — anh/chị có thể nhắn trực tiếp cho Lương ngay.";
+          }
+        });
+      });
+    }
   }
 
-  // 5. Accurate primary nav & subnav scrollspy + hide floating dock at footer
+  // Open checklist automatically when clicking right fanned card in #lien-he
+  document.querySelectorAll("[data-open-chk]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      if (chkPanel) chkPanel.open = true;
+    });
+  });
+
+  // 5. Scrollspy + Auto-centering horizontal mobile subnav + Reading Progress Bar + Floating Dock hide
+  const subBar = document.querySelector(".muc-luc-in");
   const subLinks = Array.from(document.querySelectorAll(".muc-luc a[data-sec]"));
   const sections = subLinks
     .map((a) => ({ id: a.dataset.sec, el: document.getElementById(a.dataset.sec) }))
@@ -89,12 +177,21 @@
     })
     .filter((item) => item.el);
   const afterOlympic = document.getElementById("du-an-khac");
+  const readBarFill = document.getElementById("read-bar-fill");
 
   if (sections.length) {
     let raf = false;
+    let lastActiveSub = "";
     const syncNav = () => {
       raf = false;
       const line = 160;
+
+      // Update reading progress bar
+      if (readBarFill) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        readBarFill.style.width = `${pct.toFixed(1)}%`;
+      }
 
       // Sync primary top nav item
       if (topNavItems.length) {
@@ -107,9 +204,10 @@
         });
       }
 
-      // Sync Olympic subnav pills
+      // Sync Olympic subnav pills + auto-scroll active pill into horizontal view
       if (afterOlympic && afterOlympic.getBoundingClientRect().top <= line) {
         subLinks.forEach((a) => a.classList.remove("dang"));
+        lastActiveSub = "";
         return;
       }
       let active = sections[0].id;
@@ -117,8 +215,14 @@
         if (s.el.getBoundingClientRect().top <= line) active = s.id;
       }
       subLinks.forEach((a) => {
-        a.classList.toggle("dang", a.dataset.sec === active);
+        const hit = a.dataset.sec === active;
+        a.classList.toggle("dang", hit);
+        if (hit && active !== lastActiveSub && subBar && subBar.scrollWidth > subBar.clientWidth) {
+          const targetLeft = a.offsetLeft - (subBar.clientWidth - a.offsetWidth) / 2;
+          subBar.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+        }
       });
+      lastActiveSub = active;
     };
     const onScroll = () => {
       if (!raf) {
@@ -162,7 +266,7 @@
     });
   }
 
-  // 7. Clean 4-field consultation form -> 1-click copy + synchronous Zalo open
+  // 7. Consultation form -> Synchronous Zalo open + Visible Copy Box + Instant 5-Page PDF Download
   const form = document.querySelector("#ol-form");
   const formCard = document.querySelector("#qx-form-card");
   const nameEl = document.querySelector("#f-name");
@@ -170,27 +274,10 @@
   const zoneEl = document.querySelector("#f-zone");
   const errName = document.querySelector("#err-name");
   const errPhone = document.querySelector("#err-phone");
+  const resultBox = document.querySelector("#f-result");
   const statusEl = document.querySelector("#f-status");
-
-  const copyQuietly = (text) => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
-    }
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      return Promise.resolve(ok);
-    } catch {
-      return Promise.resolve(false);
-    }
-  };
+  const msgPreviewEl = document.querySelector("#f-msg-preview");
+  const copyBtn = document.querySelector("#f-copy-btn");
 
   const flashFormCard = () => {
     if (!formCard) return;
@@ -217,6 +304,18 @@
       setTimeout(() => nameEl?.focus({ preventScroll: true }), 350);
     });
   });
+
+  let lastMessage = "";
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      if (!lastMessage) return;
+      copyQuietly(lastMessage).then((ok) => {
+        copyBtn.textContent = ok ? "Đã sao chép ✓" : "Chọn đoạn tin bên trên để copy";
+        setTimeout(() => { copyBtn.textContent = "Sao chép lại tin nhắn"; }, 2200);
+      });
+    });
+  }
 
   if (form) {
     const checkName = () => {
@@ -248,20 +347,25 @@
 
       const intent = form.querySelector('input[name="quan_tam"]:checked')?.value || "Tìm hiểu dự án Vinhomes Olympic";
       const zone = zoneEl?.value || "Vinhomes Olympic";
-      const message = [
+      lastMessage = [
         "Chào chị Lương,",
         `Tôi là ${nameEl.value.trim()} (${phoneEl.value.trim()}).`,
         `Nhu cầu: ${intent}.`,
         `Quan tâm: ${zone}.`,
-        "Nhờ chị gửi bộ thông tin đối chiếu mới nhất về dự án giúp tôi."
+        "Nhờ chị gửi cập nhật mới nhất về quy hoạch & thời điểm mở bán dự án giúp tôi."
       ].join("\n");
 
       window.open(ZALO_URL, "_blank", "noopener,noreferrer");
 
-      copyQuietly(message).then((copied) => {
-        statusEl.textContent = copied
-          ? "Đã mở Zalo Đàm Lương & sao chép sẵn nội dung — anh/chị chỉ cần Dán (Paste) gửi đi!"
-          : "Đã mở Zalo Đàm Lương — anh/chị có thể nhắn trực tiếp ngay.";
+      if (msgPreviewEl) msgPreviewEl.textContent = lastMessage;
+      if (resultBox) resultBox.hidden = false;
+
+      copyQuietly(lastMessage).then((copied) => {
+        if (statusEl) {
+          statusEl.textContent = copied
+            ? "Đã mở Zalo Đàm Lương & sao chép sẵn nội dung — anh/chị chỉ cần Dán (Paste) gửi đi, hoặc tải ngay bản PDF 5 trang bên dưới:"
+            : "Đã mở Zalo Đàm Lương — anh/chị bấm nút Sao chép bên dưới để dán vào Zalo, hoặc tải ngay bản PDF 5 trang:";
+        }
       });
     });
   }
